@@ -10,7 +10,7 @@ try:
         response = httpx.post(OLLAMA_REQUEST_URL, json={"prompt": prompt, "model": "llama3.2:1b","stream": False}, timeout=60)
         if response.status_code == 200:
             data = response.json()
-            print(data["response"])
+            print(f"text: {data['response']}\n stop reason: {data['done_reason']}\n the number of prompt tokens: {data['prompt_eval_count']}\n the number of response tokens: {data['eval_count']}")
         elif response.status_code == 404:
             print("model not found. Please ensure that the model name is correct and that the model is available on the server.")
         else:
